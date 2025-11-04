@@ -8,6 +8,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { UserService } from './user.service';
+import { createUserDto } from './dto/user.dto';
 
 @Controller('user')
 export class UserController {
@@ -21,15 +22,15 @@ export class UserController {
     return this.userService.readOne(Number(id));
   }
   @Post()
-  create(@Body() data: { name: string; age: number }) {
-    return this.userService.create(data);
+  create(@Body() createUserDto: createUserDto) {
+    return this.userService.create(createUserDto);
   }
   @Put(':id')
   update(
     @Param('id') id: string,
-    @Body() data: Partial<{ name: string; age: number }>,
+    @Body() createUserDto: Partial<createUserDto>,
   ) {
-    return this.userService.update(Number(id), data);
+    return this.userService.update(Number(id), createUserDto);
   }
   @Delete(':id')
   delete(@Param('id') id: string) {

@@ -1,9 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { response } from 'express';
+import { UserInterface } from './interfaces/user.interface';
+import { createUserDto } from './dto/user.dto';
 
 @Injectable()
 export class UserService {
-  private users = [
+  private users: UserInterface[] = [
     {
       id: 1,
       name: 'John',
@@ -16,33 +17,33 @@ export class UserService {
     },
   ];
 
-  read() {
+  read(): UserInterface[] {
     return this.users;
   }
-  readOne(id: number) {
+  readOne(id: number): UserInterface {
     const user = this.users.find((user) => user.id === id);
     if (!user) throw new NotFoundException('User not found');
     return user;
   }
 
-  create(data: { name: string; age: number }) {
-    const newUser = {
+  create(createUserDto: createUserDto): UserInterface {
+    const newUser: UserInterface = {
       id: this.users.length + 1,
-      ...data,
+      ...createUserDto,
     };
     this.users.push(newUser);
     return newUser;
   }
 
-  update(id: number, data: Partial<{ name: string; age: number }>) {
+  update(id: number, createUserDto: Partial<createUserDto>): object {
     const user = this.users.find((user) => user.id === id);
     console.log(user);
     if (!user) throw new NotFoundException('User not found');
-    Object.assign(user, data);
+    Object.assign(user, createUserDto);
     return { message: 'User updated successfully', user };
   }
 
-  delete(id: number) {
+  delete(id: number): object {
     const index = this.users.findIndex((user) => user.id === id);
     if (index === -1) throw new NotFoundException('User not found');
     this.users.splice(index, 1);
